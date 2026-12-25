@@ -38,11 +38,11 @@ h3{font-size:1.3rem;line-height:1.3;font-weight:600}
 .langs{display:flex;background:#ffffff80;border-radius:99px;padding:4px}
 .langs button{font:inherit;font-size:.9rem;line-height:1.5;border:0;background:none;color:var(--ink);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
 .langs button[aria-pressed=true]{background:var(--ink);color:#fff}
-.hero-in{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:center}
-.pitch{padding-block:48px 72px}
+.hero-in{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:start;height:590px} /* fixed, so the banner stays the same size in every language */
+.pitch{padding-top:60px}
 .pitch p{font-size:1.2rem;max-width:32ch;margin-top:22px}
 .pitch:lang(my) p{max-width:none}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:32px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:1.1rem;border-radius:99px;padding:17px 30px;transition:transform .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin-top:32px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600;font-size:1.1rem;line-height:28px;border-radius:99px;padding:16px 30px;transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
 .btn:active{transform:none}
 .pitch .need{font-size:.98rem;margin-top:14px;max-width:none}
@@ -72,10 +72,10 @@ footer a{color:var(--ink);padding-block:8px}
 footer p{max-width:80ch;line-height:1.55}
 
 @media(max-width:800px){
-  .hero-in{grid-template-columns:1fr;gap:0}
-  .pitch{padding-block:28px 36px}
+  .hero-in{grid-template-columns:1fr;grid-template-rows:425px 1fr;gap:0;height:735px}
+  .pitch{padding-top:28px}
   .btn{width:100%}
-  .hero .phone{width:min(290px,82%);margin:0 0 -260px}
+  .hero .phone{width:min(290px,82%);margin:0}
   section{padding-top:60px}
   .steps{grid-template-columns:1fr}
   .steps li{padding:24px 24px 0}
@@ -83,6 +83,7 @@ footer p{max-width:80ch;line-height:1.55}
   .install{grid-template-columns:1fr;padding:28px 24px}
   .know{grid-template-columns:1fr;padding-inline:4px}
 }
+@media(max-width:345px){.hero-in{grid-template-rows:465px 1fr;height:775px}}
 @media(max-width:400px){.langs button{padding-inline:10px;font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
@@ -148,7 +149,7 @@ footer p{max-width:80ch;line-height:1.55}
 <script>
 const T={
 my:{h1:"သင့်ဝက်ဘ်ဆိုက်ကို အက်ပ်အဖြစ် ပြောင်းပါ",sub:"Android ဖုန်းပေါ်မှာပင် ပြုလုပ်နိုင်သည်။ ကွန်ပျူတာ မလိုပါ။",dl:"ဒေါင်းလုဒ်လုပ်ရန်",need:"Android 10 နှင့် အထက် လိုအပ်သည်။ အကောင့် မလိုပါ၊ ကြော်ငြာ မပါပါ။",how:"အသုံးပြုပုံ",s1:"ဖိုင်များကို ရွေးပါ",s1p:"ZIP ဖိုင်၊ ဖိုလ်ဒါ သို့မဟုတ် HTML ဖိုင်တစ်ခုကို သုံးနိုင်သည်။",s2:"ကြိုကြည့်ပါ",s2p:"မတည်ဆောက်မီ အက်ပ်ကို စမ်းကြည့်နိုင်သည်။",s3:"တည်ဆောက်ပြီး ထည့်သွင်းပါ",s3p:"အမည်နှင့် အိုင်ကွန် ရွေးပါ။ ပြီးလျှင် ထည့်သွင်းပါ သို့မဟုတ် မျှဝေပါ။",inst:"ဖုန်းတွင် ထည့်သွင်းနည်း",i1:"ဤစာမျက်နှာကို ဖုန်းဖြင့် ဖွင့်ပြီး ဒေါင်းလုဒ်ခလုတ်ကို နှိပ်ပါ။",i2:"ဒေါင်းလုဒ်လုပ်ထားသော ဖိုင်ကို ဖွင့်ပါ။",i3:"Android က မေးလျှင် ဘရောက်ဇာကို အက်ပ် ထည့်သွင်းခွင့် ပေးပြီး နောက်သို့ ပြန်သွားပါ။",i4:"Install ကို နှိပ်ပါ။",i4s:"Google Play Protect က အက်ပ်ကို အရင် စစ်ဆေးရန် မေးနိုင်ပါသည်။",k1:"သော့များကို သိမ်းထားပါ",k1p:"အက်ပ်တစ်ခုစီတွင် ကိုယ်ပိုင်သော့ ရှိပြီး အက်ပ်ကို အပ်ဒိတ်လုပ်ရန် ၎င်းသော့ လိုအပ်သည်။ Appwright ကို မဖြုတ်မီ သို့မဟုတ် ဖုန်းမပြောင်းမီ သော့များကို အရန်သိမ်းပါ။",k2:"အသုံးပြုနိုင်သော ဖိုင်များ",k2p:"HTML၊ CSS၊ JavaScript နှင့် ပုံများ။ PHP ကဲ့သို့ ဆာဗာ လိုအပ်သော ဝက်ဘ်ဆိုက်များ အလုပ်မလုပ်ပါ။",priv:"ကိုယ်ရေးအချက်အလက် မူဝါဒ",all:"ဗားရှင်းအားလုံး"},
-zh:{h1:"把你的网站变成应用",sub:"直接在 Android 手机上完成，无需电脑。",dl:"下载 Android 版",need:"需要 Android 10 或更高版本。无需注册，没有广告。",how:"使用步骤",s1:"选择网站文件",s1p:"可以用 ZIP 文件、文件夹或单个 HTML 文件。",s2:"预览应用",s2p:"生成之前，先看看应用的外观和效果。",s3:"生成并安装",s3p:"设置名称和图标，然后安装或分享你的应用。",inst:"安装到手机",i1:"用手机打开此页面，点按下载按钮。",i2:"打开下载的文件。",i3:"如果 Android 询问，请允许浏览器安装未知应用，然后返回。",i4:"点按“安装”。",i4s:"Google Play 保护机制可能会先提示扫描应用。",k1:"保管好密钥",k1p:"每个应用都有自己的密钥，更新应用时需要用到。卸载 Appwright 或更换手机前，请先备份密钥。",k2:"支持的内容",k2p:"HTML、CSS、JavaScript 和图片。需要服务器（如 PHP）的网站无法仅靠文件运行。",priv:"隐私政策",all:"所有版本"},en:{}};
+zh:{h1:"把你的网\u2060站变成应用",sub:"直接在 Android 手机上完成，无需电脑。",dl:"下载 Android 版",need:"需要 Android 10 或更高版本。无需注册，没有广告。",how:"使用步骤",s1:"选择网站文件",s1p:"可以用 ZIP 文件、文件夹或单个 HTML 文件。",s2:"预览应用",s2p:"生成之前，先看看应用的外观和效果。",s3:"生成并安装",s3p:"设置名称和图标，然后安装或分享你的应用。",inst:"安装到手机",i1:"用手机打开此页面，点按下载按钮。",i2:"打开下载的文件。",i3:"如果 Android 询问，请允许浏览器安装未知应用，然后返回。",i4:"点按“安装”。",i4s:"Google Play 保护机制可能会先提示扫描应用。",k1:"保管好密钥",k1p:"每个应用都有自己的密钥，更新应用时需要用到。卸载 Appwright 或更换手机前，请先备份密钥。",k2:"支持的内容",k2p:"HTML、CSS、JavaScript 和图片。需要服务器（如 PHP）的网站无法仅靠文件运行。",priv:"隐私政策",all:"所有版本"},en:{}};
 // Keep the Myanmar word for "app" on one line (browsers split it after the first letter)
 for(const k in T.my)T.my[k]=T.my[k].replaceAll("အက်ပ်","အ\u2060က်ပ်");
 const els=document.querySelectorAll("[data-t]");
