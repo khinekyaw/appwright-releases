@@ -4,7 +4,7 @@ Turn your website files into an app, right on your Android phone. No computer ne
 
 ## [Download Appwright.apk](https://github.com/khinekyaw/appwright-releases/releases/latest/download/Appwright.apk)
 
-Needs Android 10 or newer.
+Needs Android 10 or newer. See the [website](https://khinekyaw.github.io/appwright-releases/) for pictures and steps.
 
 ## How to install
 
