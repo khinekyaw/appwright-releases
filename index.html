@@ -18,7 +18,7 @@
 :root{--bg:#F1F1EE;--card:#fff;--ink:#121212;--muted:#5E5E5E;--lime:#D7F36B;--info:#ECE9FD;--peach:#F6D3C4}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
-body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Roboto,system-ui,-apple-system,"Segoe UI","Noto Sans Myanmar","Myanmar Text","Noto Sans SC","PingFang SC",sans-serif}
+body{background:var(--bg);color:var(--ink);font:400 17px/1.55 Roboto,system-ui,-apple-system,"Segoe UI","Noto Sans Myanmar","Myanmar Text","Noto Sans Thai",Thonburi,"Leelawadee UI","Noto Sans SC","PingFang SC",sans-serif}
 .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px}
@@ -30,6 +30,10 @@ h3{font-size:1.3rem;line-height:1.3;font-weight:600}
 :lang(my) h1{font-size:clamp(1.9rem,4.6vw,3.3rem);line-height:1.6;letter-spacing:0}
 :lang(my) h2{font-size:clamp(1.5rem,3.2vw,2.1rem);line-height:1.6;letter-spacing:0}
 :lang(my) h3{line-height:1.7}
+:lang(th) h1{font-size:clamp(2.1rem,5.4vw,3.9rem);line-height:1.35;letter-spacing:0}
+:lang(th) h2{line-height:1.4;letter-spacing:0}
+:lang(th) h3{line-height:1.5}
+body:lang(th){line-height:1.7}
 :lang(my) body,body:lang(my){line-height:1.85}
 
 .hero{background:var(--lime);overflow:hidden;padding-top:92px}
@@ -37,9 +41,11 @@ h3{font-size:1.3rem;line-height:1.3;font-weight:600}
 .top{pointer-events:auto;width:min(1104px,100% - 24px);margin-inline:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;height:64px;padding:0 8px 0 12px;background:var(--card);border-radius:99px;box-shadow:0 6px 24px #1212121a}
 .brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:1.15rem;line-height:1.5;letter-spacing:-.01em;text-decoration:none;border-radius:99px}
 .brand img{border-radius:50%}
-.langs{display:flex;background:var(--bg);border-radius:99px;padding:4px}
-.langs button{font:inherit;font-size:.9rem;line-height:1.5;border:0;background:none;color:var(--ink);border-radius:99px;padding:8px 13px;min-height:40px;cursor:pointer}
-.langs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.lang{position:relative;display:block;background:var(--bg);border-radius:99px}
+.lang svg{position:absolute;left:14px;top:15px;pointer-events:none}
+.lang .chev{left:auto;right:12px;top:16px}
+.lang select{appearance:none;-webkit-appearance:none;font:inherit;font-size:16px;line-height:24px;height:48px;border:0;background:none;color:var(--ink);border-radius:99px;padding:0 34px 0 40px;cursor:pointer}
+.lang option{background:var(--card);color:var(--ink)}
 .hero-in{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:start;height:590px} /* fixed, so the banner stays the same size in every language */
 .pitch{padding-top:60px}
 .pitch p{font-size:1.2rem;max-width:32ch;margin-top:22px}
@@ -85,8 +91,8 @@ footer p{max-width:80ch;line-height:1.55}
   .install{grid-template-columns:1fr;padding:28px 24px}
   .know{grid-template-columns:1fr;padding-inline:4px}
 }
-@media(max-width:345px){.brand span{position:absolute;clip-path:inset(50%)}.hero-in{grid-template-rows:465px 1fr;height:775px}}
-@media(max-width:400px){.top{padding-left:10px}.brand{gap:7px;font-size:1.05rem}.brand img{width:36px;height:36px}.langs button{padding-inline:9px;font-size:.85rem}}
+@media(max-width:345px){.hero-in{grid-template-rows:465px 1fr;height:775px}}
+@media(max-width:400px){.top{padding-left:10px}.brand{gap:7px;font-size:1.05rem}.brand img{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
 </style>
 </head>
@@ -94,11 +100,16 @@ footer p{max-width:80ch;line-height:1.55}
 <header class="bar">
 <div class="top">
   <a class="brand" href="#top"><img src="img/icon.png" width="40" height="40" alt=""><span>Appwright</span></a>
-  <div class="langs" role="group" aria-label="Language">
-    <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
-    <button type="button" data-lang="my" lang="my" aria-pressed="false">မြန်မာ</button>
-    <button type="button" data-lang="zh" lang="zh-Hans" aria-pressed="false">中文</button>
-  </div>
+  <label class="lang">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c5 5.5 5 12.5 0 18M12 3c-5 5.5-5 12.5 0 18"/></svg>
+    <select id="lang" aria-label="Language">
+      <option value="en" lang="en">English</option>
+      <option value="my" lang="my">မြန်မာ</option>
+      <option value="th" lang="th">ไทย</option>
+      <option value="zh" lang="zh-Hans">中文</option>
+    </select>
+    <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+  </label>
 </div>
 </header>
 <div class="hero">
@@ -153,20 +164,22 @@ footer p{max-width:80ch;line-height:1.55}
 <script>
 const T={
 my:{h1:"သင့်ဝက်ဘ်ဆိုက်ကို အက်ပ်အဖြစ် ပြောင်းပါ",sub:"Android ဖုန်းပေါ်မှာပင် ပြုလုပ်နိုင်သည်။ ကွန်ပျူတာ မလိုပါ။",dl:"ဒေါင်းလုဒ်လုပ်ရန်",need:"Android 10 နှင့် အထက် လိုအပ်သည်။ အကောင့် မလိုပါ၊ ကြော်ငြာ မပါပါ။",how:"အသုံးပြုပုံ",s1:"ဖိုင်များကို ရွေးပါ",s1p:"ZIP ဖိုင်၊ ဖိုလ်ဒါ သို့မဟုတ် HTML ဖိုင်တစ်ခုကို သုံးနိုင်သည်။",s2:"ကြိုကြည့်ပါ",s2p:"မတည်ဆောက်မီ အက်ပ်ကို စမ်းကြည့်နိုင်သည်။",s3:"တည်ဆောက်ပြီး ထည့်သွင်းပါ",s3p:"အမည်နှင့် အိုင်ကွန် ရွေးပါ။ ပြီးလျှင် ထည့်သွင်းပါ သို့မဟုတ် မျှဝေပါ။",inst:"ဖုန်းတွင် ထည့်သွင်းနည်း",i1:"ဤစာမျက်နှာကို ဖုန်းဖြင့် ဖွင့်ပြီး ဒေါင်းလုဒ်ခလုတ်ကို နှိပ်ပါ။",i2:"ဒေါင်းလုဒ်လုပ်ထားသော ဖိုင်ကို ဖွင့်ပါ။",i3:"Android က မေးလျှင် ဘရောက်ဇာကို အက်ပ် ထည့်သွင်းခွင့် ပေးပြီး နောက်သို့ ပြန်သွားပါ။",i4:"Install ကို နှိပ်ပါ။",i4s:"Google Play Protect က အက်ပ်ကို အရင် စစ်ဆေးရန် မေးနိုင်ပါသည်။",k1:"သော့များကို သိမ်းထားပါ",k1p:"အက်ပ်တစ်ခုစီတွင် ကိုယ်ပိုင်သော့ ရှိပြီး အက်ပ်ကို အပ်ဒိတ်လုပ်ရန် ၎င်းသော့ လိုအပ်သည်။ Appwright ကို မဖြုတ်မီ သို့မဟုတ် ဖုန်းမပြောင်းမီ သော့များကို အရန်သိမ်းပါ။",k2:"အသုံးပြုနိုင်သော ဖိုင်များ",k2p:"HTML၊ CSS၊ JavaScript နှင့် ပုံများ။ PHP ကဲ့သို့ ဆာဗာ လိုအပ်သော ဝက်ဘ်ဆိုက်များ အလုပ်မလုပ်ပါ။",priv:"ကိုယ်ရေးအချက်အလက် မူဝါဒ",all:"ဗားရှင်းအားလုံး"},
+th:{h1:"เปลี่ยนเว็บไซต์ของ\u2060คุณให้เป็นแอป",sub:"ทำได้บนโทรศัพท์ Android ของคุณเลย ไม่ต้องใช้คอมพิวเตอร์",dl:"ดาวน์โหลดแอป",need:"ต้องใช้ Android 10 ขึ้นไป ไม่ต้องสมัคร ไม่มีโฆษณา",how:"วิธีใช้งาน",s1:"เลือกไฟล์ของคุณ",s1p:"ใช้ไฟล์ ZIP โฟลเดอร์ หรือไฟล์ HTML ไฟล์เดียวก็ได้",s2:"ดูตัวอย่าง",s2p:"ลองดูหน้าตาและการทำงานของแอปก่อนสร้างจริง",s3:"สร้างและติดตั้ง",s3p:"เลือกชื่อและไอคอน แล้วติดตั้งหรือแชร์แอปของคุณ",inst:"ติดตั้งในโทรศัพท์",
+i1:"เปิดหน้านี้ในโทรศัพท์ แล้วแตะปุ่มดาวน์โหลด",i2:"เปิดไฟล์ที่ดาวน์โหลดมา",i3:"หาก Android ถาม ให้อนุญาตให้เบราว์เซอร์ติดตั้งแอปที่ไม่รู้จัก แล้วกลับมา",i4:"แตะ ติดตั้ง",i4s:"Google Play Protect อาจขอสแกนแอปก่อน",k1:"เก็บคีย์ของคุณให้ปลอดภัย",k1p:"แต่ละแอปที่คุณสร้างมีคีย์ของตัวเอง ซึ่งต้องใช้เมื่ออัปเดตแอปนั้น สำรองคีย์ก่อนถอนการติดตั้ง Appwright หรือเปลี่ยนโทรศัพท์",k2:"ใช้กับอะไรได้บ้าง",k2p:"HTML, CSS, JavaScript และรูปภาพ เว็บไซต์ที่ต้องใช้เซิร์ฟเวอร์ เช่น PHP จะทำงานจากไฟล์อย่างเดียวไม่ได้",priv:"นโยบายความเป็นส่วนตัว",all:"ทุกเวอร์ชัน"},
 zh:{h1:"把你的网\u2060站变成应用",sub:"直接在 Android 手机上完成，无需电脑。",dl:"下载 Android 版",need:"需要 Android 10 或更高版本。无需注册，没有广告。",how:"使用步骤",s1:"选择网站文件",s1p:"可以用 ZIP 文件、文件夹或单个 HTML 文件。",s2:"预览应用",s2p:"生成之前，先看看应用的外观和效果。",s3:"生成并安装",s3p:"设置名称和图标，然后安装或分享你的应用。",inst:"安装到手机",i1:"用手机打开此页面，点按下载按钮。",i2:"打开下载的文件。",i3:"如果 Android 询问，请允许浏览器安装未知应用，然后返回。",i4:"点按“安装”。",i4s:"Google Play 保护机制可能会先提示扫描应用。",k1:"保管好密钥",k1p:"每个应用都有自己的密钥，更新应用时需要用到。卸载 Appwright 或更换手机前，请先备份密钥。",k2:"支持的内容",k2p:"HTML、CSS、JavaScript 和图片。需要服务器（如 PHP）的网站无法仅靠文件运行。",priv:"隐私政策",all:"所有版本"},en:{}};
 // Keep the Myanmar word for "app" on one line (browsers split it after the first letter)
 for(const k in T.my)T.my[k]=T.my[k].replaceAll("အက်ပ်","အ\u2060က်ပ်");
-const els=document.querySelectorAll("[data-t]");
+const sel=document.getElementById("lang"),els=document.querySelectorAll("[data-t]");
 els.forEach(e=>T.en[e.dataset.t]=e.textContent);
 function show(l){
   document.documentElement.lang=l==="zh"?"zh-Hans":l;
   els.forEach(e=>e.textContent=T[l][e.dataset.t]);
-  document.querySelectorAll("[data-lang]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.lang===l));
+  sel.value=l;
 }
 let saved;try{saved=localStorage.getItem("lang")}catch{}
 const pick=[new URLSearchParams(location.search).get("lang"),saved,(navigator.language||"").slice(0,2)].find(l=>Object.hasOwn(T,l))||"en";
 show(pick);
-document.querySelectorAll("[data-lang]").forEach(b=>b.onclick=()=>{show(b.dataset.lang);try{localStorage.setItem("lang",b.dataset.lang)}catch{}});
+sel.onchange=()=>{show(sel.value);try{localStorage.setItem("lang",sel.value)}catch{}};
 </script>
 </body>
 </html>
